@@ -8,7 +8,7 @@
     "packages/backend"
   ],
   "scripts": {
-    "prepare": "node scripts/install-git-hooks.mjs",
+    "prepare": "node scripts/install-git-hooks.mjs || true",
     "verify": "bun scripts/pre-push.mjs --all",
     "dev:frontend": "bun run --cwd packages/frontend start",
     "build:shared-types": "bun run --cwd packages/shared-types build",
