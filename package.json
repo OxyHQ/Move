@@ -7,6 +7,7 @@
     "packages/frontend",
     "packages/backend"
   ],
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "prepare": "node scripts/install-git-hooks.mjs || true",
     "verify": "bun scripts/pre-push.mjs --all",
@@ -27,12 +28,14 @@
     "build": "bun run build:shared-types && bun run build:backend",
     "typecheck": "bun run build:shared-types && bun run --cwd packages/backend typecheck && bun run --cwd packages/frontend typecheck",
     "validate:gates": "bun ./scripts/check-migration-phase-markers.mjs && bun ./scripts/check-workflow-secrets.mjs && bun ./scripts/test-gates.mjs",
-    "check": "bun run validate:agents-md && bun run validate:gates && bun run typecheck && bun run build",
-    "test": "bun run build:shared-types && bun run --cwd packages/frontend test && bun run --cwd packages/backend test"
+    "check": "bun run doctor:oxy && bun run validate:agents-md && bun run validate:gates && bun run i18n:check && bun run typecheck && bun run lint && bun run build && bun run validate:reviewed-image && bun run validate:deploy-guard && bun run test",
+    "test": "bun run build:shared-types && bun run --cwd packages/frontend test && bun run --cwd packages/backend test",
+    "validate:reviewed-image": "python3 -B -m unittest discover -s .github/scripts -p test_reviewed_image.py && python3 -B -m unittest discover -s .github/scripts -p test_bump_base_digests.py && python3 -B .github/scripts/reviewed-image.py check",
+    "validate:deploy-guard": "bash .github/scripts/test-require-current-main.sh"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@oxy.so/doctor": "1.8.0"
+    "@biomejs/biome": "2.6.11",
+    "@oxy.so/doctor": "1.11.0"
   },
   "overrides": {
     "@oxy.so/contracts": "7.2.0",

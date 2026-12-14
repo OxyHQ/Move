@@ -1,6 +1,6 @@
 // Minimal ESLint, kept ONLY for the eslint-plugin-expo rules Biome has no
 // equivalent for. Formatting and every other lint rule is Biome (root
-// biome.json, `bun run lint`); do not add rules here that Biome can enforce.
+// biome.jsonc, `bun run lint`); do not add rules here that Biome can enforce.
 //
 // - no-env-var-destructuring / no-dynamic-env-var: Metro inlines
 //   `process.env.EXPO_PUBLIC_*` only when read as a static member expression;
