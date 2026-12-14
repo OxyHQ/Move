@@ -35,7 +35,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@oxy.so/doctor": "1.11.0"
+    "@oxy.so/doctor": "1.11.1"
   },
   "overrides": {
     "@oxy.so/contracts": "7.2.0",
