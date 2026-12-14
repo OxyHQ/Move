@@ -32,18 +32,14 @@ function isLinkedAccountCallbackError(value: string): value is LinkedAccountCall
  * (403/404: the code expired, was used, or another user started the flow).
  */
 export type LinkError =
-  | LinkedAccountCallbackError
-  | 'already_linked'
-  | 'expired_or_foreign'
-  | 'unknown';
+  LinkedAccountCallbackError | 'already_linked' | 'expired_or_foreign' | 'unknown';
 
 /** What the callback sent back: a one-time code to complete, or a failure. */
 export type LinkOutcome = { kind: 'code'; code: string } | { kind: 'error'; code: LinkError };
 
 /** The end of the flow: the link exists, or why not. */
 export type LinkResult =
-  | { kind: 'linked'; linkedAccountId: string }
-  | { kind: 'error'; code: LinkError };
+  { kind: 'linked'; linkedAccountId: string } | { kind: 'error'; code: LinkError };
 
 /**
  * Read `?link_code=` / `?link_error=` off a return URL's query or a route's

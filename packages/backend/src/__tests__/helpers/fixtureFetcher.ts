@@ -19,8 +19,7 @@ export function fixture(path: string): Record<string, unknown> {
 }
 
 export type Route =
-  | { status: number; body?: unknown; headers?: Record<string, string> }
-  | Record<string, unknown>;
+  { status: number; body?: unknown; headers?: Record<string, string> } | Record<string, unknown>;
 
 export interface FixtureFetcher extends JsonFetcher {
   /** Every URL requested, unsigned or signed. */
