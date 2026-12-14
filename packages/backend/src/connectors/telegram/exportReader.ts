@@ -23,9 +23,7 @@ import {
 } from './exportSchema';
 
 export type TelegramExportErrorCode =
-  | 'telegram_export_invalid'
-  | 'telegram_export_not_json'
-  | 'telegram_export_unsupported_chat';
+  'telegram_export_invalid' | 'telegram_export_not_json' | 'telegram_export_unsupported_chat';
 
 export class TelegramExportError extends Error {
   readonly code: TelegramExportErrorCode;

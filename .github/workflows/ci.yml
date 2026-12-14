@@ -31,12 +31,6 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('{0}-{1}', github.ref, github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  # Keep in lockstep with packages/backend/Dockerfile (`oven/bun:<ver>`): a
-  # different bun between CI and the image is how `lockfile had changes, but
-  # lockfile is frozen` appears only at image build time.
-  BUN_VERSION: '1.4.3'
-
 jobs:
   # PR-only. Shared inputs (lockfile, root manifests, tsconfig, shared-types,
   # anything under .github/) mark every job affected. `bun run test` runs the
@@ -127,7 +121,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: ${{ env.BUN_VERSION }}
+          bun-version-file: package.json
       # Expo SDK 58's CLI needs Node 22.13+ / 24.3+; `expo` runs under node.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -144,10 +138,10 @@ jobs:
         run: bun run i18n:check
       - name: Typecheck backend and frontend
         run: bun run typecheck
-      - name: Biome (format and lint, whole repository)
-        run: bunx biome ci .
-      - name: Expo ESLint rules Biome lacks (frontend)
-        run: bun run --cwd packages/frontend lint
+      # Biome (format and lint, whole repository), then the Expo ESLint rules
+      # Biome lacks (frontend).
+      - name: Lint (Biome and the frontend's Expo ESLint)
+        run: bun run lint
       - name: Build backend
         run: bun run build
 
@@ -155,19 +149,16 @@ jobs:
       # both .dockerignore files) must match the one reviewed pin in
       # .github/scripts/reviewed-images.json. The deploy refuses to build on a
       # mismatch, so catching it here is what stops a merge from stranding
-      # main undeployable. The fixture tests run first so a green check means
-      # the gate can fail, not that it stopped looking.
-      - name: Prove the reviewed-image gate can fail
-        run: python3 -B -m unittest discover -s .github/scripts -p test_reviewed_image.py
-      - name: Prove the base-image digest bump can fail
-        run: python3 -B -m unittest discover -s .github/scripts -p test_bump_base_digests.py
+      # main undeployable. The script runs the fixture tests (the reviewed-image
+      # gate and the base-image digest bump) first so a green check means the
+      # gate can fail, not that it stopped looking.
       - name: Verify the production image's build inputs are reviewed
-        run: python3 -B .github/scripts/reviewed-image.py check
+        run: bun run validate:reviewed-image
       # Both deploys admit a release through require-current-main.sh. Its
       # refusals keep an older rollout off a newer one and its admissions keep a
       # CI-green commit from being stranded, so each is driven both ways.
       - name: Prove the deploy head guard can fail
-        run: bash .github/scripts/test-require-current-main.sh
+        run: bun run validate:deploy-guard
 
   # quality's hosted twin in the Seldon race: the same name and steps.
   quality-hosted:
@@ -200,7 +191,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: ${{ env.BUN_VERSION }}
+          bun-version-file: package.json
       # `--frozen-lockfile` is not a sync check (it passes on a widened range);
       # a plain install followed by asking git whether bun.lock moved is.
       - name: Install and require an unchanged bun.lock
@@ -238,7 +229,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: ${{ env.BUN_VERSION }}
+          bun-version-file: package.json
       - name: Install exact dependency graph
         run: bun install --frozen-lockfile --ignore-scripts
       # The pipeline suite REFUSES to run without a database rather than skip,
@@ -291,7 +282,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: ${{ env.BUN_VERSION }}
+          bun-version-file: package.json
       # Expo SDK 58's CLI needs Node 22.13+ / 24.3+; `expo` runs under node.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:

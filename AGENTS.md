@@ -5,6 +5,16 @@ plus an Express + Socket.IO backend on the Oxy SDK.
 
 ## Commands
 
+| Command | Does |
+|---|---|
+| `bun run lint` | Read-only style and lint checks. |
+| `bun run format` | Writes formatting. |
+| `bun run typecheck` | Type checks. |
+| `bun run test` | Tests. |
+| `bun run check` | What CI runs: lint, typecheck and test together, never modifying files. |
+
+`test` and `check` need `TEST_DATABASE_URL`.
+
 ```bash
 bun install
 docker compose -f docker-compose.postgres.yml up -d postgres
@@ -12,11 +22,8 @@ cp packages/backend/.env.example packages/backend/.env
 bun run db:migrate --target-database=oxymove_dev
 bun run dev:backend        # API
 bun run dev:frontend       # Expo
-bun run lint               # Biome + frontend eslint; bun run lint:fix to apply
-bun run typecheck
-bun run test               # needs TEST_DATABASE_URL
+bun run lint:fix           # apply Biome fixes
 bun run build
-bun run check              # AGENTS.md budget, gates, typecheck, build
 ```
 
 ## Map
@@ -56,11 +63,11 @@ More rules with their reasons: [`docs/agent-rules.md`](docs/agent-rules.md).
 - Backend changes: `bun run --cwd packages/backend test` with `TEST_DATABASE_URL` set (pipeline tests never skip).
 - Frontend changes: `bun run --cwd packages/frontend test`.
 - New gates need a negative control in `scripts/test-gates.mjs`.
-- Done means `bun run check` and `bun run test` pass.
+- Done means `bun run check` passes.
 
 ## PR and commits
 
-- Branch from `main`; open a PR; CI runs lint, gates, typecheck, build and tests.
+- Branch from `main`; open a PR; CI runs `bun run check` (split across jobs).
 - Keep `AGENTS.md` under its byte budget (`bun run validate:agents-md`); put design notes in `docs/`.
 
 ## Secrets
