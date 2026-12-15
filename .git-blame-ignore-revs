@@ -1,2 +1,5 @@
 # Biome formatting commit (style: format with Biome)
 380cc53977b057830ab5472ab245a2b64024c23e
+
+# Biome 2.6.11: the format pass (squashed into #92 with the standard developer commands)
+c615e98c08bdfb40fe168f71f77eec91c2bfc88f
