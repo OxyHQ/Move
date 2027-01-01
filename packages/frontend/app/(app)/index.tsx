@@ -37,7 +37,7 @@ export default function HomeScreen() {
     ],
     [t],
   );
-  // The screen already knows which moves are running, so Alia is told too.
+  // The screen already knows which moves are running, so Gemies is told too.
   const aliaClientContext = useMemo(() => {
     const context = t('home.aliaClientContext');
     if (activeJobs.length === 0) return context;

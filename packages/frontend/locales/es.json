@@ -22,7 +22,7 @@
     "inProgress": "En curso",
     "openProgress": "Abrir la mudanza de {{platform}}",
     "loadingPlatforms": "Cargando plataformas",
-    "askAlia": "Preguntar a Alia",
+    "askAlia": "Preguntar a Gemies",
     "aliaClientContext": "La persona usa Oxy Move, una aplicación que lleva su vida digital a Oxy: conecta la cuenta que deja (Mastodon, Bluesky y más) y Move copia su perfil y a las personas que sigue a Oxy, y sus publicaciones a Mention. Está en la pantalla de inicio, donde elige la plataforma desde la que mudarse y ve las mudanzas en curso.",
     "aliaClientContextActive": "Mudanzas en curso: {{platforms}}.",
     "aliaSuggestion": {

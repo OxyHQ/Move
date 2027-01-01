@@ -45,13 +45,13 @@ module.exports = {
           dark: { backgroundColor: '#100d10' },
         },
       ],
-      // Dictation and voice calls with Alia (`@gemies/sdk`) recognise speech on
+      // Dictation and voice calls with Gemies (`@gemies/sdk`) recognise speech on
       // the device; the plugin writes the two iOS purpose strings and the
       // Android RECORD_AUDIO permission.
       [
         'react-native-audio-api',
         {
-          iosMicrophonePermission: 'Allow Oxy Move to hear what you dictate and say to Alia.',
+          iosMicrophonePermission: 'Allow Oxy Move to hear what you dictate and say to Gemies.',
           iosBackgroundMode: false,
           androidForegroundService: false,
           androidPermissions: ['android.permission.RECORD_AUDIO'],
