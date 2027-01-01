@@ -58,9 +58,9 @@ recovery. CI and deployment remain pending; recheck active legacy jobs before
 cutover and retain history regardless of the result.
 
 
-## Alia client transport
+## Gemies client transport
 
-The frontend asks Alia through the published `@gemies/sdk` (`GemieChatSheet`), which
+The frontend asks Gemies through the published `@gemies/sdk` (`GemieChatSheet`), which
 talks to `https://api.gemies.ai`. Gemies owns conversation, history, streaming and audio
 transport through the shared Oxy session; the app keeps its existing provider,
 agent selection and UI. No app-local bearer refresh or internal permission prompt
